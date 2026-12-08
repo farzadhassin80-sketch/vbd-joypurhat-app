@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3d1e">
+<title>VBD নাগরিক সেবা ও তথ্য কেন্দ্র | জয়পুরহাট</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--g:#0b3d1e;--gm:#14532d;--gold:#facc15}
+*{box-sizing:border-box}body{font-family:'Hind Siliguri',sans-serif;background:#f1f5f3;color:#1e293b}
+.grad{background:linear-gradient(135deg,#072914,#0b3d1e 55%,#14532d)}
+.pattern{background-color:#0b3d1e;background-image:radial-gradient(#facc15 .7px,transparent .7px);background-size:18px 18px}
+.navactive{background:#facc15!important;color:#0b3d1e!important}
+button,a{ -webkit-tap-highlight-color:transparent}
+@media print{body *{visibility:hidden!important}#badge-print,#badge-print *{visibility:visible!important}#badge-print{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:360px;box-shadow:none!important}}
+</style>
+</head>
+<body class="min-h-screen pb-24 md:pb-8">
+<header class="grad text-white sticky top-0 z-30 shadow-lg">
+ <div class="max-w-5xl mx-auto px-3 py-3 flex items-center justify-between gap-2">
+  <div class="flex items-center gap-3 min-w-0">
+   <div class="w-11 h-11 rounded-full border-2 border-yellow-400 bg-[#082e16] grid place-items-center text-yellow-300 font-bold text-xs shrink-0">VBD</div>
+   <div class="min-w-0"><h1 class="font-bold text-base sm:text-lg leading-tight truncate">নাগরিক সেবা ও তথ্য কেন্দ্র</h1><p class="text-yellow-200 text-xs">আমার ভোটে নতুন বাংলাদেশ • জয়পুরহাট জেলা</p></div>
+  </div>
+  <div class="flex gap-2 shrink-0"><a href="tel:999" class="bg-red-600 rounded-xl px-3 py-2 text-sm font-bold">☎ ৯৯৯</a><button onclick="adminGate()" class="border border-yellow-400/50 rounded-xl p-2 text-yellow-200" title="এডমিন">🔒</button></div>
+ </div>
+ <nav class="hidden md:flex max-w-5xl mx-auto px-3 pb-2 gap-2">
+  <button data-tab="services" onclick="tab('services')" class="navbtn navactive rounded-lg px-4 py-2 text-sm font-bold">জাতীয় সেবা</button>
+  <button data-tab="offices" onclick="tab('offices')" class="navbtn rounded-lg px-4 py-2 text-sm font-bold">জয়পুরহাট অফিস</button>
+  <button data-tab="badge" onclick="tab('badge')" class="navbtn rounded-lg px-4 py-2 text-sm font-bold">QR ডাটা ব্যাজ</button>
+ </nav>
+</header>
+<main class="max-w-5xl mx-auto px-3 sm:px-4 py-4">
+ <section class="grad rounded-2xl p-4 sm:p-5 text-white flex items-center gap-4 mb-5 shadow">
+  <div class="flex-1"><span class="text-yellow-300 text-xs font-bold">Youth Wing of JAAGO Foundation</span><h2 class="text-lg sm:text-xl font-bold mt-1">নাগরিক অধিকার ও সরকারি সেবা এখন হাতের মুঠোয়</h2><p class="text-xs text-emerald-100 mt-1">সরকারি হেল্পলাইনে কল করুন, প্রয়োজনীয় সেবা খুঁজুন এবং জয়পুরহাট জেলার অফিসের লোকেশন দেখুন।</p></div>
+  <div class="pattern w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-yellow-400 shrink-0 grid place-items-center text-yellow-300 font-bold">VBD</div>
+ </section>
+ <section id="section-services" class="space-y-4">
+  <div class="bg-white rounded-2xl p-4 border shadow-sm">
+   <input id="service-search" oninput="renderServices()" placeholder="সেবা খুঁজুন (স্বাস্থ্য, ভাতা, জমি...)" class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-green-800">
+   <div class="flex gap-2 overflow-x-auto py-3" id="category-chips">
+    <button class="chip navactive" data-cat="all" onclick="setCat('all')">সকল সেবা</button><button class="chip" data-cat="health" onclick="setCat('health')">🏥 স্বাস্থ্য</button><button class="chip" data-cat="allowance" onclick="setCat('allowance')">👵 সামাজিক ভাতা</button><button class="chip" data-cat="land" onclick="setCat('land')">🗺️ ভূমি</button><button class="chip" data-cat="education" onclick="setCat('education')">🎓 শিক্ষা</button><button class="chip" data-cat="fire" onclick="setCat('fire')">🚒 ফায়ার</button><button class="chip" data-cat="union" onclick="setCat('union')">🏛️ স্থানীয় সরকার</button>
+   </div>
+  </div>
+  <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+  <div class="grad text-white rounded-2xl p-4"><h3 class="font-bold text-yellow-300 mb-3">জাতীয় জরুরি হেল্পলাইন</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+   <a class="bg-white/10 rounded-xl p-3" href="tel:999"><b class="text-2xl text-red-300">৯৯৯</b><p class="text-xs">পুলিশ, ফায়ার ও অ্যাম্বুলেন্স</p></a>
+   <a class="bg-white/10 rounded-xl p-3" href="tel:333"><b class="text-2xl text-yellow-300">৩৩৩</b><p class="text-xs">সরকারি তথ্য ও সেবা</p></a>
+   <a class="bg-white/10 rounded-xl p-3" href="tel:16263"><b class="text-2xl text-emerald-200">১৬২৬৩</b><p class="text-xs">স্বাস্থ্য বাতায়ন</p></a>
+   <a class="bg-white/10 rounded-xl p-3" href="tel:16122"><b class="text-2xl text-amber-200">১৬১২২</b><p class="text-xs">ভূমি সেবা</p></a>
+  </div></div>
+ </section>
+ <section id="section-offices" class="hidden space-y-4">
+  <div class="bg-white rounded-2xl p-4 border shadow-sm"><h2 class="font-bold text-green-900 text-lg">জয়পুরহাট জেলার সরকারি অফিস</h2><p class="text-xs text-slate-500 mb-3">অফিসের নাম দিয়ে খুঁজুন অথবা উপজেলা নির্বাচন করুন। ফোন ও ঠিকানার তথ্য যাচাইসাপেক্ষে যুক্ত করুন।</p>
+   <input id="office-search" oninput="renderOffices()" placeholder="অফিসের নাম বা উপজেলা খুঁজুন..." class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm">
+   <div class="flex gap-2 overflow-x-auto pt-3"><button class="chip navactive" data-upz="all" onclick="setUpz('all')">সকল উপজেলা</button><button class="chip" data-upz="জয়পুরহাট সদর" onclick="setUpz('জয়পুরহাট সদর')">জয়পুরহাট সদর</button><button class="chip" data-upz="পাঁচবিবি" onclick="setUpz('পাঁচবিবি')">পাঁচবিবি</button><button class="chip" data-upz="আক্কেলপুর" onclick="setUpz('আক্কেলপুর')">আক্কেলপুর</button><button class="chip" data-upz="কালাই" onclick="setUpz('কালাই')">কালাই</button><button class="chip" data-upz="ক্ষেতলাল" onclick="setUpz('ক্ষেতলাল')">ক্ষেতলাল</button></div>
+  </div>
+  <div id="offices-grid" class="grid md:grid-cols-2 gap-3"></div>
+  <p class="text-xs text-slate-500">দ্রষ্টব্য: এই সংস্করণে অফিসের নির্দিষ্ট ফোন নম্বর/ঠিকানা যাচাইকৃতভাবে সরবরাহ করা হয়নি। তাই ভুল তথ্য না দিয়ে মানচিত্রে খোঁজার লিংক দেওয়া হয়েছে।</p>
+ </section>
+ <section id="section-badge" class="hidden grid lg:grid-cols-2 gap-4 items-start">
+  <div class="bg-white rounded-2xl p-5 border shadow-sm space-y-3">
+   <div><span class="text-xs font-bold text-green-900 bg-yellow-100 rounded-full px-3 py-1">ভলান্টিয়ার আইডি ও ব্যানার স্টিকার</span><h2 class="font-bold text-xl mt-2">VBD ডিজিটাল ডাটা ব্যাজ ও QR কোড</h2><p class="text-xs text-slate-500">স্থান ও টিমের নাম লিখে QR কোড তৈরি করুন।</p></div>
+   <label class="block text-sm font-semibold">জেলা / উপজেলা বা হেল্প ডেস্কের স্থান<input id="input-upazila" value="জয়পুরহাট জেলা হেল্প ডেস্ক" oninput="updateBadge()" class="mt-1 w-full border rounded-xl p-3 text-sm"></label>
+   <label class="block text-sm font-semibold">ভলান্টিয়ার / টিমের নাম<input id="input-volunteer" value="Volunteer for Bangladesh (VBD) - Joypurhat" oninput="updateBadge()" class="mt-1 w-full border rounded-xl p-3 text-sm"></label>
+   <label class="block text-sm font-semibold">অতিরিক্ত তথ্য / যোগাযোগ (ঐচ্ছিক)<input id="input-extra" placeholder="ফোন নম্বর বা ক্যাম্পেইনের তথ্য" oninput="updateBadge()" class="mt-1 w-full border rounded-xl p-3 text-sm"></label>
+   <div class="flex flex-wrap gap-2"><button onclick="printBadge()" class="bg-green-900 text-yellow-300 rounded-xl px-4 py-2 font-bold text-sm">প্রিন্ট করুন</button><button onclick="downloadQR()" class="bg-yellow-400 text-green-950 rounded-xl px-4 py-2 font-bold text-sm">QR ডাউনলোড</button></div>
+  </div>
+  <div id="badge-print" class="bg-white rounded-2xl overflow-hidden border-4 border-green-900 shadow-lg text-center">
+   <div class="grad p-5 text-white"><div class="text-yellow-300 text-xs tracking-widest">VOLUNTEER FOR BANGLADESH</div><div class="text-3xl font-bold mt-1">VBD</div><h3 class="font-bold text-lg">ডিজিটাল ডাটা ব্যাজ</h3></div>
+   <div class="p-5"><p id="preview-upazila" class="font-bold text-green-900 text-lg">জয়পুরহাট জেলা হেল্প ডেস্ক</p><p id="preview-volunteer" class="text-sm mt-1">Volunteer for Bangladesh (VBD) - Joypurhat</p><div id="qrcode" class="mx-auto my-4 flex justify-center min-h-32"></div><p id="preview-extra" class="text-xs text-slate-500"></p><p class="text-xs text-green-900 font-bold mt-3">আমার ভোটে নতুন বাংলাদেশ</p></div>
+  </div>
+ </section>
+</main>
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t shadow-lg grid grid-cols-3 p-2">
+ <button data-tab="services" onclick="tab('services')" class="navbtn navactive rounded-xl py-2 text-xs font-bold">▦ জাতীয় সেবা</button><button data-tab="offices" onclick="tab('offices')" class="navbtn rounded-xl py-2 text-xs font-bold">⌖ জেলা অফিস</button><button data-tab="badge" onclick="tab('badge')" class="navbtn rounded-xl py-2 text-xs font-bold">▣ QR ব্যাজ</button>
+</nav>
+<div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 p-4 grid place-items-center">
+ <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-2xl">
+  <div class="flex justify-between items-center"><h3 class="font-bold text-lg">নিরাপদ এডমিন লগইন</h3><button onclick="closeAdmin()" aria-label="বন্ধ করুন">✕</button></div>
+  <p class="text-xs text-slate-500 mt-1">অনুমোদিত VBD অ্যাডমিন ইমেইল দিয়ে প্রবেশ করুন। পাসওয়ার্ড নিরাপত্তার কারণে কোডে সংরক্ষণ করা হয়নি।</p>
+  <div id="firebase-login-fields">
+   <label class="block text-sm font-semibold mt-3">অ্যাডমিন ইমেইল<input id="admin-email" type="email" autocomplete="username" value="farzad.hossion@vbd.com.bd" class="border rounded-xl p-3 w-full mt-1"></label>
+   <label class="block text-sm font-semibold mt-3">পাসওয়ার্ড<input id="admin-pass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" class="border rounded-xl p-3 w-full mt-1"></label>
+   <button onclick="loginAdmin()" class="bg-green-900 text-white rounded-xl p-3 w-full mt-3 font-bold">লগইন করুন</button>
+   <button onclick="resetAdminPassword()" class="text-green-900 underline text-xs mt-3">পাসওয়ার্ড ভুলে গেছেন?</button>
+  </div>
+  <div id="admin-tools" class="hidden mt-4 border-t pt-3">
+   <div class="flex items-center justify-between gap-2"><p class="font-bold text-sm">এডমিন প্যানেল</p><button onclick="logoutAdmin()" class="text-xs bg-red-50 text-red-700 rounded-lg px-3 py-2">লগআউট</button></div>
+   <p id="admin-identity" class="text-xs text-slate-500 mt-1"></p>
+   <p class="font-bold text-sm mt-4">নতুন অফিস যোগ করুন</p>
+   <input id="new-office" placeholder="অফিসের নাম" class="border rounded-lg p-2 w-full mt-2">
+   <select id="new-upz" class="border rounded-lg p-2 w-full mt-2"><option>জয়পুরহাট সদর</option><option>পাঁচবিবি</option><option>আক্কেলপুর</option><option>কালাই</option><option>ক্ষেতলাল</option></select>
+   <button onclick="addOffice()" class="bg-yellow-400 rounded-lg p-2 w-full mt-2 font-bold">অফিস যোগ করুন</button>
+   <p class="text-xs text-slate-500 mt-2">অফিসের তথ্য Firebase Firestore-এ সংরক্ষিত হবে।</p>
+  </div>
+  <p id="admin-msg" role="status" aria-live="polite" class="text-sm mt-3"></p>
+ </div>
+</div>
+<script>
+const services=[
+ {name:"জাতীয় জরুরি সেবা",cat:"fire",desc:"পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স সহায়তা।",phone:"999",label:"জরুরি কল"},
+ {name:"সরকারি তথ্য ও অভিযোগ",cat:"union",desc:"সরকারি সেবা, তথ্য ও অভিযোগের জন্য।",phone:"333",label:"হেল্পলাইন"},
+ {name:"স্বাস্থ্য বাতায়ন",cat:"health",desc:"স্বাস্থ্য পরামর্শ ও চিকিৎসকের সঙ্গে কথা বলুন।",phone:"16263",label:"স্বাস্থ্য সেবা"},
+ {name:"ভূমি সেবা",cat:"land",desc:"ভূমি ও খতিয়ান সংক্রান্ত তথ্য।",phone:"16122",label:"ভূমি কল সেন্টার"},
+ {name:"সামাজিক নিরাপত্তা ভাতা",cat:"allowance",desc:"বয়স্ক, বিধবা ও প্রতিবন্ধী ভাতা বিষয়ে সরকারি তথ্য।",url:"https://dss.gov.bd",label:"সমাজসেবা অধিদপ্তর"},
+ {name:"জাতীয় পরিচয়পত্র (NID)",cat:"union",desc:"জাতীয় পরিচয়পত্র সংক্রান্ত অনলাইন সেবা।",url:"https://services.nidw.gov.bd",label:"অনলাইন সেবা"},
+ {name:"জন্ম ও মৃত্যু নিবন্ধন",cat:"union",desc:"জন্ম ও মৃত্যু নিবন্ধন সংক্রান্ত সেবা।",url:"https://bdris.gov.bd",label:"অনলাইন সেবা"},
+ {name:"শিক্ষা সংক্রান্ত তথ্য",cat:"education",desc:"শিক্ষা মন্ত্রণালয়ের তথ্য ও সেবা।",url:"https://moedu.gov.bd",label:"শিক্ষা মন্ত্রণালয়"}
+];
+const baseOffices=[
+ ["জেলা প্রশাসকের কার্যালয়","জয়পুরহাট সদর"],["জেলা পুলিশ সুপারের কার্যালয়","জয়পুরহাট সদর"],["সিভিল সার্জন কার্যালয়","জয়পুরহাট সদর"],["জেলা নির্বাচন অফিস","জয়পুরহাট সদর"],["জেলা সমাজসেবা কার্যালয়","জয়পুরহাট সদর"],["জেলা প্রাথমিক শিক্ষা অফিস","জয়পুরহাট সদর"],["উপজেলা নির্বাহী অফিসারের কার্যালয়","পাঁচবিবি"],["উপজেলা নির্বাহী অফিসারের কার্যালয়","আক্কেলপুর"],["উপজেলা নির্বাহী অফিসারের কার্যালয়","কালাই"],["উপজেলা নির্বাহী অফিসারের কার্যালয়","ক্ষেতলাল"]
+];
+function safeGet(key,fallback="[]"){try{return localStorage.getItem(key)??fallback}catch(e){return fallback}}
+function safeSet(key,value){try{localStorage.setItem(key,value);return true}catch(e){return false}}
+let offices=[...baseOffices.map((x,i)=>({id:i,name:x[0],upz:x[1]})),...JSON.parse(safeGet("vbdExtraOffices","[]"))];
+let cat="all",upz="all";
+function tab(t){["services","offices","badge"].forEach(x=>document.getElementById("section-"+x).classList.toggle("hidden",x!==t));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("navactive",b.dataset.tab===t));if(t==="badge")updateBadge();window.scrollTo({top:0,behavior:"smooth"})}
+function setCat(c){cat=c;document.querySelectorAll(".chip[data-cat]").forEach(b=>b.classList.toggle("navactive",b.dataset.cat===c));renderServices()}
+function renderServices(){let q=document.getElementById("service-search").value.toLowerCase();let arr=services.filter(s=>(cat==="all"||s.cat===cat)&&(s.name+s.desc).toLowerCase().includes(q));document.getElementById("services-grid").innerHTML=arr.map(s=>`<article class="bg-white border rounded-2xl p-4 shadow-sm"><div class="font-bold text-green-900">${s.name}</div><p class="text-xs text-slate-500 my-2">${s.desc}</p>${s.phone?`<a href="tel:${s.phone}" class="inline-block bg-green-900 text-white rounded-lg px-3 py-2 text-xs font-bold">☎ ${s.phone} কল করুন</a>`:`<a target="_blank" rel="noopener" href="${s.url}" class="inline-block bg-yellow-400 text-green-950 rounded-lg px-3 py-2 text-xs font-bold">ওয়েবসাইট খুলুন ↗</a>`}</article>`).join("")||'<p class="text-sm text-slate-500 p-4">কোনো সেবা পাওয়া যায়নি।</p>'}
+function setUpz(v){upz=v;document.querySelectorAll(".chip[data-upz]").forEach(b=>b.classList.toggle("navactive",b.dataset.upz===v));renderOffices()}
+function renderOffices(){let q=document.getElementById("office-search").value.toLowerCase();let arr=offices.filter(o=>(upz==="all"||o.upz===upz)&&(o.name+o.upz).toLowerCase().includes(q));document.getElementById("offices-grid").innerHTML=arr.map(o=>`<article class="bg-white border rounded-2xl p-4 shadow-sm"><div class="flex justify-between gap-2"><h3 class="font-bold text-green-900">${o.name}</h3><span class="text-xs bg-green-50 text-green-900 rounded-full px-2 py-1 h-fit">${o.upz}</span></div><p class="text-xs text-slate-500 my-3">ঠিকানা ও ফোন নম্বর যাচাই করে সংযুক্ত করতে হবে।</p><a target="_blank" rel="noopener" class="inline-block bg-green-900 text-white rounded-lg px-3 py-2 text-xs font-bold" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.name+" "+o.upz+" Joypurhat Bangladesh")}">Google Maps-এ খুঁজুন ↗</a></article>`).join("")||'<p class="text-sm text-slate-500 p-4">কোনো অফিস পাওয়া যায়নি।</p>'}
+function updateBadge(){let a=document.getElementById("input-upazila").value,b=document.getElementById("input-volunteer").value,c=document.getElementById("input-extra").value;document.getElementById("preview-upazila").textContent=a;document.getElementById("preview-volunteer").textContent=b;document.getElementById("preview-extra").textContent=c;let payload=[a,b,c].filter(Boolean).join(" | ");let node=document.getElementById("qrcode");node.innerHTML="";if(window.QRCode)new QRCode(node,{text:payload||"VBD Joypurhat",width:150,height:150,colorDark:"#0b3d1e",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}
+function printBadge(){updateBadge();window.print()}
+function downloadQR(){let img=document.querySelector("#qrcode img");if(!img){alert("QR তৈরি হচ্ছে, আবার চেষ্টা করুন।");return}let a=document.createElement("a");a.href=img.src;a.download="VBD-Joypurhat-QR.png";a.click()}
+function adminGate(){document.getElementById("admin-modal").classList.remove("hidden");}
+function closeAdmin(){document.getElementById("admin-modal").classList.add("hidden");}
+document.querySelectorAll(".chip").forEach(b=>{b.classList.add("shrink-0","px-3","py-2","rounded-full","text-xs","font-bold","bg-slate-100")});
+renderServices();renderOffices();updateBadge();
+</script>
+
+<!-- Firebase Authentication + Firestore: replace the configuration placeholders after creating your Firebase project. -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* Firebase Console > Project settings > Your apps > Web app থেকে কনফিগারেশন বসান।
+   ADMIN_UID অবশ্যই Authentication > Users থেকে আপনার একমাত্র অ্যাডমিনের UID হবে। */
+const firebaseConfig = {
+  apiKey: "AIzaSyDCS3o6VbYEXg0R3w2o2-DI4CX7wt8fyX8",
+  authDomain: "vbd-joypurhat-app.firebaseapp.com",
+  projectId: "vbd-joypurhat-app",
+  storageBucket: "vbd-joypurhat-app.firebasestorage.app",
+  messagingSenderId: "321939631557",
+  appId: "1:321939631557:web:1e3fd710ba7000f52befac"
+};
+const ADMIN_UID = "fT7y5kTeJkVlK8skr5vLkn4moAp2";
+
+const configReady = Object.values(firebaseConfig).every(v => v && !v.startsWith("PASTE_")) && !ADMIN_UID.startsWith("PASTE_");
+let auth = null, db = null, currentAdmin = null;
+
+function adminMessage(message, ok=false) {
+  const el = document.getElementById("admin-msg");
+  if (!el) return;
+  el.className = "text-sm mt-3 " + (ok ? "text-green-700" : "text-red-600");
+  el.textContent = message;
+}
+function showAdminTools(user) {
+  document.getElementById("firebase-login-fields").classList.add("hidden");
+  document.getElementById("admin-tools").classList.remove("hidden");
+  document.getElementById("admin-identity").textContent = user.email || "অনুমোদিত অ্যাডমিন";
+}
+function showLoginFields() {
+  document.getElementById("firebase-login-fields").classList.remove("hidden");
+  document.getElementById("admin-tools").classList.add("hidden");
+}
+async function refreshCloudOffices() {
+  if (!db) return;
+  try {
+    const snap = await getDocs(query(collection(db, "offices"), orderBy("createdAt", "asc")));
+    const cloud = snap.docs.map(d => ({ id: d.id, name: d.data().name, upz: d.data().upz, cloud: true }));
+    offices = [...baseOffices.map((x,i)=>({id:i,name:x[0],upz:x[1]})), ...cloud];
+    renderOffices();
+  } catch (e) {
+    console.error(e);
+    adminMessage("অফিসের ক্লাউড তথ্য লোড করা যায়নি। Firestore Rules ও সংযোগ পরীক্ষা করুন।");
+  }
+}
+window.loginAdmin = async function() {
+  if (!configReady || !auth) {
+    adminMessage("Firebase সেটআপ এখনো সম্পূর্ণ হয়নি। আগে HTML-এ Firebase Config ও Admin UID বসাতে হবে।");
+    return;
+  }
+  const email = document.getElementById("admin-email").value.trim();
+  const password = document.getElementById("admin-pass").value;
+  if (!email || !password) { adminMessage("ইমেইল ও পাসওয়ার্ড লিখুন।"); return; }
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    if (credential.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      adminMessage("এই অ্যাকাউন্টটি VBD অ্যাপের অনুমোদিত অ্যাডমিন নয়।");
+      return;
+    }
+    currentAdmin = credential.user;
+    showAdminTools(credential.user);
+    adminMessage("সফলভাবে নিরাপদ লগইন হয়েছে।", true);
+    await refreshCloudOffices();
+  } catch (e) {
+    adminMessage("লগইন ব্যর্থ। ইমেইল/পাসওয়ার্ড যাচাই করুন অথবা Firebase সেটআপ পরীক্ষা করুন।");
+  }
+};
+window.logoutAdmin = async function() {
+  if (auth) await signOut(auth);
+  currentAdmin = null;
+  showLoginFields();
+  adminMessage("আপনি লগআউট করেছেন।", true);
+};
+window.resetAdminPassword = async function() {
+  if (!auth) { adminMessage("Firebase সেটআপ সম্পূর্ণ হয়নি।"); return; }
+  const email = document.getElementById("admin-email").value.trim();
+  if (!email) { adminMessage("আগে অ্যাডমিন ইমেইল লিখুন।"); return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    adminMessage("পাসওয়ার্ড রিসেটের নির্দেশনা ইমেইলে পাঠানো হয়েছে।", true);
+  } catch (e) { adminMessage("রিসেট ইমেইল পাঠানো যায়নি। ইমেইলটি যাচাই করুন।"); }
+};
+window.addOffice = async function() {
+  const name = document.getElementById("new-office").value.trim();
+  const area = document.getElementById("new-upz").value;
+  if (!currentAdmin || currentAdmin.uid !== ADMIN_UID) { adminMessage("অ্যাডমিন অনুমতি ছাড়া তথ্য যোগ করা যাবে না।"); return; }
+  if (!name) { adminMessage("অফিসের নাম লিখুন।"); return; }
+  try {
+    await addDoc(collection(db, "offices"), { name, upz: area, createdAt: new Date().toISOString(), createdBy: currentAdmin.uid });
+    document.getElementById("new-office").value = "";
+    await refreshCloudOffices();
+    adminMessage("অফিসের তথ্য Firebase-এ সংরক্ষিত হয়েছে।", true);
+  } catch (e) {
+    console.error(e);
+    adminMessage("তথ্য সংরক্ষণ হয়নি। Firestore Rules পরীক্ষা করুন।");
+  }
+};
+
+if (configReady) {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  onAuthStateChanged(auth, async user => {
+    if (user && user.uid === ADMIN_UID) {
+      currentAdmin = user;
+      showAdminTools(user);
+      await refreshCloudOffices();
+    } else {
+      currentAdmin = null;
+      if (user) await signOut(auth);
+      showLoginFields();
+    }
+  });
+  // Public visitors can read office directory; only authenticated admin UID can write.
+  refreshCloudOffices();
+} else {
+  console.warn("Firebase setup pending: fill firebaseConfig and ADMIN_UID.");
+}
+</script>
+
+</body></html>
